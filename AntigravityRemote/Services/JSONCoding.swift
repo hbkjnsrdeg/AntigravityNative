@@ -14,30 +14,30 @@ enum JSONCoding {
 
 extension KeyedDecodingContainer {
     func lenientString(_ key: Key) -> String? {
-        if let outer = try? decodeIfPresent(String.self, forKey: key), let text = outer {
-            return text
+        if let value = try? decodeIfPresent(String.self, forKey: key) {
+            return value
         }
-        if let outer = try? decodeIfPresent(Int.self, forKey: key), let number = outer {
-            return String(number)
+        if let value = try? decodeIfPresent(Int.self, forKey: key) {
+            return String(value)
         }
-        if let outer = try? decodeIfPresent(Double.self, forKey: key), let number = outer {
-            return String(number)
+        if let value = try? decodeIfPresent(Double.self, forKey: key) {
+            return String(value)
         }
-        if let outer = try? decodeIfPresent(Bool.self, forKey: key), let flag = outer {
-            return flag ? "true" : "false"
+        if let value = try? decodeIfPresent(Bool.self, forKey: key) {
+            return value ? "true" : "false"
         }
         return nil
     }
 
     func lenientBool(_ key: Key) -> Bool? {
-        if let outer = try? decodeIfPresent(Bool.self, forKey: key), let flag = outer {
-            return flag
+        if let value = try? decodeIfPresent(Bool.self, forKey: key) {
+            return value
         }
-        if let outer = try? decodeIfPresent(Int.self, forKey: key), let number = outer {
-            return number != 0
+        if let value = try? decodeIfPresent(Int.self, forKey: key) {
+            return value != 0
         }
-        if let outer = try? decodeIfPresent(String.self, forKey: key), let text = outer {
-            let lowered = text.lowercased()
+        if let value = try? decodeIfPresent(String.self, forKey: key) {
+            let lowered = value.lowercased()
             if ["true", "1", "yes", "y"].contains(lowered) { return true }
             if ["false", "0", "no", "n"].contains(lowered) { return false }
         }
@@ -45,11 +45,11 @@ extension KeyedDecodingContainer {
     }
 
     func lenientInt(_ key: Key) -> Int? {
-        if let outer = try? decodeIfPresent(Int.self, forKey: key), let number = outer {
-            return number
+        if let value = try? decodeIfPresent(Int.self, forKey: key) {
+            return value
         }
-        if let outer = try? decodeIfPresent(String.self, forKey: key), let text = outer {
-            return Int(text)
+        if let value = try? decodeIfPresent(String.self, forKey: key) {
+            return Int(value)
         }
         return nil
     }
