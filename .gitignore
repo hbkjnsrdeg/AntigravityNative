@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# SwiftPM
+.build/
+.swiftpm/
+Packages/
+Package.resolved
+
+# 本地签名与密钥
+*.p12
+*.mobileprovision
+*.cer
+*.key
+secrets/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
